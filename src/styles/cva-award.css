@@ -1,0 +1,611 @@
+/* ─────────────────────────────────────────────────────────────
+   충남벤처협회 벤처인대회 수상업체 (2026) 전용 스타일
+   - 모든 클래스에 cva- 접두사 → 기존 무솔 사이트 CSS와 충돌 없음
+   - 전역(*, html, body, :root) 규칙 제거, 변수는 .cva-page 안에서만 정의
+   ───────────────────────────────────────────────────────────── */
+
+.cva-page {
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-500: #64748b;
+  --slate-200: #e2e8f0;
+  --page-bg: #f8fafc;
+  --font:
+    "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
+
+  font-family: var(--font);
+  background: var(--page-bg);
+  color: var(--slate-800);
+}
+
+.cva-page *,
+.cva-page *::before,
+.cva-page *::after {
+  box-sizing: border-box;
+}
+
+/* ── 페이지 / 패널 ───────────────────────────────────────── */
+
+.cva-page {
+  min-height: 100vh;
+  padding: 40px 24px;
+}
+
+.cva-panel {
+  position: relative;
+  max-width: 1220px;
+  height: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  padding: 40px 24px 30px;
+}
+
+.cva-shortcut {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--slate-200);
+  border-radius: 999px;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cva-shortcut img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+
+.cva-shortcut__text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--slate-700);
+  white-space: nowrap;
+}
+
+.cva-shortcut:hover {
+  border-color: #29a640;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.cva-shortcut:hover .cva-shortcut__text {
+  color: #29a640;
+}
+
+.cva-shortcut:active {
+  transform: scale(0.97);
+}
+
+.cva-title {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--slate-800);
+  word-break: keep-all;
+}
+
+/* ── 그리드 ─────────────────────────────────────────────── */
+
+.cva-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* ── 상(賞) 카드 ────────────────────────────────────────── */
+
+.cva-card {
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(
+    to bottom right,
+    var(--card-from),
+    var(--card-to)
+  );
+}
+
+.cva-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cva-card__icon {
+  flex: none;
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 4px;
+  color: #fff;
+  background: linear-gradient(to right, var(--icon-from), var(--icon-to));
+}
+
+.cva-card__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cva-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--slate-800);
+  word-break: keep-all;
+}
+
+.cva-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── 업체명 ─────────────────────────────────────────────── */
+
+.cva-company {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--item-border);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--slate-700);
+  text-align: left;
+  word-break: keep-all;
+}
+
+/* 홍보물이 있는 업체 (클릭 가능) */
+.cva-company--link {
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cva-company--link:hover {
+  border-color: var(--icon-from);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.cva-company--link:active {
+  transform: scale(0.98);
+}
+
+.cva-company--link:focus-visible {
+  outline: 2px solid var(--icon-from);
+  outline-offset: 2px;
+}
+
+.cva-company__text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.cva-company__com {
+  color: var(--slate-700);
+}
+
+.cva-company__person {
+  font-weight: 700;
+  color: var(--slate-800);
+}
+
+.cva-company__more {
+  flex: none;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(to right, var(--icon-from), var(--icon-to));
+}
+
+/* ── 색상 테마 ──────────────────────────────────────────── */
+
+.cva-card--amber {
+  --card-from: #fffbeb;
+  --card-to: #fffbeb;
+  --card-border: #fde68a;
+  --item-border: #fef3c7;
+  --icon-from: #f59e0b;
+  --icon-to: #d97706;
+}
+.cva-card--blue {
+  --card-from: #eff6ff;
+  --card-to: #eef2ff;
+  --card-border: #bfdbfe;
+  --item-border: #dbeafe;
+  --icon-from: #2563eb;
+  --icon-to: #4f46e5;
+}
+.cva-card--cyan {
+  --card-from: #ecfeff;
+  --card-to: #f0fdfa;
+  --card-border: #a5f3fc;
+  --item-border: #cffafe;
+  --icon-from: #06b6d4;
+  --icon-to: #14b8a6;
+}
+.cva-card--lime {
+  --card-from: #f7fee7;
+  --card-to: #f0fdf4;
+  --card-border: #d9f99d;
+  --item-border: #ecfccb;
+  --icon-from: #84cc16;
+  --icon-to: #22c55e;
+}
+.cva-card--teal {
+  --card-from: #f0fdfa;
+  --card-to: #ecfeff;
+  --card-border: #99f6e4;
+  --item-border: #ccfbf1;
+  --icon-from: #14b8a6;
+  --icon-to: #06b6d4;
+}
+.cva-card--purple {
+  --card-from: #faf5ff;
+  --card-to: #fdf2f8;
+  --card-border: #e9d5ff;
+  --item-border: #f3e8ff;
+  --icon-from: #a855f7;
+  --icon-to: #ec4899;
+}
+.cva-card--rose {
+  --card-from: #fff1f2;
+  --card-to: #fef2f2;
+  --card-border: #fecdd3;
+  --item-border: #ffe4e6;
+  --icon-from: #f43f5e;
+  --icon-to: #ef4444;
+}
+
+.cva-card--indigo {
+  --card-from: #eef2ff;
+  --card-to: #f5f3ff;
+  --card-border: #c7d2fe;
+  --item-border: #e0e7ff;
+  --icon-from: #6366f1;
+  --icon-to: #8b5cf6;
+}
+.cva-card--orange {
+  --card-from: #fff7ed;
+  --card-to: #fffbeb;
+  --card-border: #fed7aa;
+  --item-border: #ffedd5;
+  --icon-from: #f97316;
+  --icon-to: #ea580c;
+}
+
+/* ── 후원 정보 (하단 가운데) ─────────────────────────────── */
+
+.cva-sponsors {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--slate-200);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 32px;
+  text-align: center;
+  background: none;
+  box-shadow: none;
+}
+
+.cva-sponsors__item {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  background: none;
+  /* color: var(--slate-400); */
+}
+
+.cva-sponsors__value {
+  font-weight: 700;
+  /* color: var(--slate-200); */
+}
+
+.cva-sponsors__btn {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--slate-800);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--slate-500);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cva-sponsors__btn:hover {
+  color: #29a640;
+  text-decoration-color: #29a640;
+}
+
+.cva-sponsors__btn:focus-visible {
+  outline: 2px solid #29a640;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── 홍보물 팝업 ────────────────────────────────────────── */
+
+.cva-promo-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.6);
+  animation: cva-promo-fade 0.15s ease-out;
+}
+
+.cva-promo-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  max-height: calc(100vh - 48px);
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.3);
+  animation: cva-promo-pop 0.18s ease-out;
+}
+
+.cva-promo-modal__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.cva-promo-modal__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--slate-800);
+  word-break: keep-all;
+}
+
+.cva-promo-modal__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--slate-500);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cva-promo-modal__close:hover {
+  background: #f1f5f9;
+  color: var(--slate-800);
+}
+
+.cva-promo-modal__close svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cva-promo-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  background: #f8fafc;
+}
+
+.cva-promo-modal__img-link {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.cva-promo-modal__img-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cva-promo-modal__hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--slate-500);
+  text-align: center;
+}
+
+@keyframes cva-promo-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cva-promo-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 반응형 ─────────────────────────────────────────────── */
+
+/* 태블릿: 2열 */
+@media (max-width: 1023px) {
+  .cva-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 모바일 */
+@media (max-width: 640px) {
+  .cva-page {
+    padding: 16px 12px;
+  }
+
+    .cva-shortcut {
+    position: static;
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 12px;
+    padding: 6px 12px;
+  }
+
+  .cva-shortcut img {
+    height: 22px;
+  }
+
+  .cva-shortcut__text {
+    font-size: 13px;
+  }
+
+  .cva-panel {
+    padding: 24px 14px 18px;
+    border-radius: 12px;
+  }
+
+  .cva-title {
+    font-size: 18px;
+    margin-bottom: 18px;
+  }
+
+  .cva-card {
+    padding: 14px;
+  }
+
+  .cva-card__title {
+    font-size: 14px;
+  }
+
+  .cva-card__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cva-company {
+    font-size: 14px;
+    padding: 11px 12px;
+    min-height: 44px;
+  }
+
+  .cva-company__more {
+    font-size: 11px;
+  }
+
+  .cva-company__text {
+    gap: 2px 8px;
+    line-height: 1.45;
+  }
+
+  .cva-company__com {
+    font-size: 14px;
+  }
+
+  .cva-company__person {
+    font-size: 14px;
+  }
+
+  /* 팝업: 하단 시트 형태 */
+  .cva-promo-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .cva-promo-modal {
+    max-width: none;
+    height: 92vh;
+    height: 92dvh;
+    max-height: none;
+    border-radius: 16px 16px 0 0;
+    animation: cva-promo-slide 0.22s ease-out;
+  }
+
+  .cva-promo-modal__body {
+    padding: 12px;
+  }
+}
+
+/* 작은 휴대폰: 1열 */
+@media (max-width: 480px) {
+  .cva-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .cva-company__text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+@keyframes cva-promo-slide {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cva-promo-backdrop,
+  .cva-promo-modal {
+    animation: none;
+  }
+}
